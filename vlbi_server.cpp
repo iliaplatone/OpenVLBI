@@ -689,7 +689,7 @@ void VLBI::Server::setContext(const char *name)
 {
     if(contexts->contains(name))
     {
-        context = (char*)realloc(context, strlen(name));
+        context = (char*)realloc(context, strlen(name) + 1);
         strcpy(context, name);
     }
 }
