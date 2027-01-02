@@ -41,11 +41,12 @@ IF (UNIX OR APPLE OR ANDROID)
     IF (NOT APPLE)
         SET(SEC_LINK_FLAGS "${SEC_LINK_FLAGS} -Wl,-z,nodump -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now")
     ENDIF ()
-    IF (NOT ANDROID AND NOT APPLE)
-        SET(SEC_LINK_FLAGS "${SEC_LINK_FLAGS} -pie")
-    ENDIF ()
     SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${SEC_LINK_FLAGS}")
     SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} ${SEC_LINK_FLAGS}")
+    # -pie is only valid for executables; it must not reach shared libraries
+    IF (NOT ANDROID AND NOT APPLE)
+        SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pie")
+    ENDIF ()
 ENDIF ()
 
 # Warning, debug and linker flags
